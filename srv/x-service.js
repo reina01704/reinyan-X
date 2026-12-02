@@ -15,11 +15,10 @@ function normalizeHandle(raw) {
 export default cds.service.impl(async function () {
   const dbUsers = cds.entities('reinyan.x').Users;
 
-  // 新規アカウント登録（handleの重複を禁止）
   this.on('register', async (req) => {
     const handle = normalizeHandle(req.data.handle);
     const displayName = String(req.data.displayName || '').trim();
-    const password = String(req.data.password || '');
+    const password = String(req.data.password || '').trim();
     const avatar = String(req.data.avatar || '🐾').trim() || '🐾';
 
     if (!handle || handle.length < 2) {
@@ -32,7 +31,6 @@ export default cds.service.impl(async function () {
       return req.error(400, 'パスワードは4文字以上にしてください。');
     }
 
-    // すでに同じ handle が存在するかチェック（大文字小文字を区別せず重複防止）
     const allUsers = await SELECT.from(dbUsers).columns('handle');
     const exists = allUsers.some(u => (u.handle || '').toLowerCase() === handle.toLowerCase());
     if (exists) {
@@ -55,18 +53,23 @@ export default cds.service.impl(async function () {
     return { ID: newId, handle, displayName, avatar };
   });
 
-  // ログイン処理
+  // 大文字・小文字を区別せず検索し、原因が分かるエラーを返す
   this.on('login', async (req) => {
     const handle = normalizeHandle(req.data.handle);
-    const password = String(req.data.password || '');
+    const password = String(req.data.password || '').trim();
 
     if (!handle || !password) {
       return req.error(400, 'ユーザーIDとパスワードを入力してください。');
     }
 
-    const user = await SELECT.one.from(dbUsers).where({ handle });
-    if (!user || user.password !== hashPassword(password)) {
-      return req.error(400, 'ユーザーIDまたはパスワードが間違っています。');
+    const allUsers = await SELECT.from(dbUsers);
+    const user = allUsers.find(u => (u.handle || '').toLowerCase() === handle.toLowerCase());
+
+    if (!user) {
+      return req.error(400, `アカウント「${handle}」が見つかりません。新規登録から作成してください。`);
+    }
+    if (user.password !== hashPassword(password)) {
+      return req.error(400, 'パスワードが間違っています。');
     }
 
     return {

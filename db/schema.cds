@@ -5,11 +5,11 @@ using { cuid, managed } from '@sap/cds/common';
   handle: [ handle ]
 }
 entity Users : cuid {
-  handle       : String(30) not null;   // 重複禁止のユーザーID（例: @reinyan）
-  displayName  : String(50);            // 表示名（例: れいにゃん / 被ってもOK）
+  handle       : String(30) not null;
+  displayName  : String(50);
   bio          : String(500);
   avatar       : String(10);
-  password     : String(255);           // 暗号化したパスワードを保存
+  password     : String(255);
   ownerHandle  : String(30);
   isSubAccount : Boolean default false;
   isFollowing  : Boolean default false;
@@ -24,4 +24,10 @@ entity Posts : cuid, managed {
   likes       : Integer default 0;
   likedBy     : LargeString;
   parentId    : UUID;
+}
+
+entity Messages : cuid, managed {
+  sender      : Association to Users;
+  receiver    : Association to Users;
+  content     : String(1000);
 }
