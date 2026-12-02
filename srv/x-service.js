@@ -66,7 +66,7 @@ export default cds.service.impl(async function () {
 
     const user = await SELECT.one.from(dbUsers).where({ handle });
     if (!user || user.password !== hashPassword(password)) {
-      return req.error(401, 'ユーザーIDまたはパスワードが間違っています。');
+      return req.error(400, 'ユーザーIDまたはパスワードが間違っています。');
     }
 
     return {
