@@ -1,50 +1,1608 @@
-<!doctype html>
-<html>
-
+<!DOCTYPE html>
+<html lang="ja" data-theme="pink">
 <head>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bookshop</title>
-
-  <script>
-    window['sap-ushell-config'] = {
-      defaultRenderer: 'fiori2',
-      renderers: {
-        fiori2: {
-          componentData: {
-            config: {
-              enableSearch: false // suppress browser errors
-            }
-          }
-        }
-      },
-      applications: {}
+  <title>れいにゃんX 🐾</title>
+  <style>
+    :root[data-theme="pink"] {
+      --bg-grad: linear-gradient(135deg, #fff4f8 0%, #f7f0ff 100%);
+      --header-bg: rgba(255, 255, 255, 0.9);
+      --nav-bg: rgba(255, 255, 255, 0.94);
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --input-bg: #fffbfd;
+      --primary: #ff6b9d;
+      --primary-hover: #ff4785;
+      --primary-soft: #ffe5ef;
+      --border: #ffd6e6;
+      --text-main: #3d2c35;
+      --text-sub: #967888;
+      --banner-grad: linear-gradient(135deg, #ff9ebb, #c8a8ff);
+      --shadow: 0 8px 24px rgba(255, 107, 157, 0.1);
     }
-  </script>
+    :root[data-theme="dark"] {
+      --bg-grad: linear-gradient(135deg, #16181c 0%, #1f1b24 100%);
+      --header-bg: rgba(22, 24, 28, 0.9);
+      --nav-bg: rgba(22, 24, 28, 0.95);
+      --card-bg: #20232a;
+      --input-bg: #16181c;
+      --primary: #ff7aa8;
+      --primary-hover: #ff94b9;
+      --primary-soft: rgba(255, 122, 168, 0.16);
+      --border: #323642;
+      --text-main: #f1f3f5;
+      --text-sub: #8b949e;
+      --banner-grad: linear-gradient(135deg, #59324c, #342a56);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    :root[data-theme="cool"] {
+      --bg-grad: linear-gradient(135deg, #f0f6ff 0%, #f7f9fc 100%);
+      --header-bg: rgba(255, 255, 255, 0.92);
+      --nav-bg: rgba(255, 255, 255, 0.96);
+      --card-bg: #ffffff;
+      --input-bg: #f8fbff;
+      --primary: #1d9bf0;
+      --primary-hover: #1a8cd8;
+      --primary-soft: #e8f5fd;
+      --border: #dce8f5;
+      --text-main: #0f1419;
+      --text-sub: #536471;
+      --banner-grad: linear-gradient(135deg, #62b6ff, #8b9dff);
+      --shadow: 0 8px 24px rgba(29, 155, 240, 0.08);
+    }
 
-  <script
-    id="sap-ushell-bootstrap"
-    src="https://ui5.sap.com/test-resources/sap/ushell/bootstrap/sandbox.js">
-  </script>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding-bottom: 88px;
+      font-family: "Hiragino Maru Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      transition: background 0.25s, color 0.25s;
+    }
 
-  <script
-    id="sap-ui-bootstrap"
-    src="https://ui5.sap.com/resources/sap-ui-core.js"
-    data-sap-ui-libs="sap.m,sap.ushell,sap.collaboration,sap.ui.layout"
-    data-sap-ui-compatVersion="edge"
-    data-sap-ui-theme="sap_horizon">
-  </script>
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: var(--header-bg);
+      border-bottom: 1.5px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      cursor: pointer;
+    }
+    .brand-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.68rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .account-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--input-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.83rem;
+      font-weight: 800;
+    }
+    .auth-mini-btn {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .auth-mini-btn.outline {
+      background: transparent;
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+    }
+
+    .mode-switcher {
+      display: flex;
+      background: var(--input-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-btn.active { background: var(--primary); color: #fff; }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 14px 16px 30px;
+    }
+
+    .feed-subtabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .feed-subtab {
+      background: transparent;
+      border: none;
+      padding: 13px 0;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-sub);
+      cursor: pointer;
+      position: relative;
+    }
+    .feed-subtab:hover { background: var(--primary-soft); }
+    .feed-subtab.active { color: var(--text-main); }
+    .feed-subtab.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 64px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      width: calc(100% - 32px);
+      max-width: 380px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+    }
+    .nav-icon-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-sub);
+      width: 64px;
+      height: 44px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .nav-icon-btn svg {
+      width: 25px;
+      height: 25px;
+      stroke: currentColor;
+      stroke-width: 2.1;
+      fill: none;
+      transition: transform 0.18s;
+    }
+    .nav-icon-btn:hover { background: var(--primary-soft); color: var(--primary); }
+    .nav-icon-btn.active { color: var(--primary); background: var(--primary-soft); }
+    .nav-icon-btn.active svg { stroke-width: 2.6; transform: scale(1.08); }
+
+    textarea, input.text-input {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 11px 14px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: var(--input-bg);
+      resize: vertical;
+      outline: none;
+      line-height: 1.55;
+    }
+    textarea:focus, input.text-input:focus { border-color: var(--primary); }
+
+    .composer-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+    .sub-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .img-preview-wrap { position: relative; display: inline-block; margin-top: 10px; }
+    .img-preview-wrap img {
+      max-height: 180px;
+      max-width: 100%;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      display: block;
+    }
+    .img-remove-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .composer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tools-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .upload-label {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: 12px;
+      padding: 5px 11px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .stamp-btn {
+      background: var(--primary-soft);
+      border: none;
+      border-radius: 10px;
+      padding: 5px 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .post-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 20px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .post-card { display: flex; gap: 14px; }
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+      border: 2px solid var(--border);
+      cursor: pointer;
+    }
+    .post-body { flex: 1; min-width: 0; }
+    .post-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .author-info { display: flex; align-items: center; gap: 6px; cursor: pointer; flex-wrap: wrap; }
+    .author-name { font-weight: 800; font-size: 0.98rem; }
+    .author-name:hover { color: var(--primary); text-decoration: underline; }
+    .author-handle { color: var(--text-sub); font-size: 0.83rem; }
+    .me-badge {
+      font-size: 0.7rem;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .post-content {
+      margin: 8px 0 10px;
+      font-size: 0.97rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .hashtag-link {
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-block;
+      margin: 0 2px;
+    }
+    .post-image {
+      max-width: 100%;
+      max-height: 360px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      margin-bottom: 10px;
+      cursor: zoom-in;
+      display: block;
+      object-fit: cover;
+    }
+    .post-footer { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .action-btn {
+      border: 1.5px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text-sub);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+    .action-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .action-btn.liked {
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .follow-btn {
+      border: 1.5px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .follow-btn.following { background: var(--primary); color: #fff; }
+
+    .replies-area { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .reply-item {
+      display: flex;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: var(--input-bg);
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+    .reply-box { display: flex; gap: 8px; margin-top: 8px; }
+
+    .search-top-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 12px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .back-circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 1.1rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .back-circle-btn:hover { background: var(--primary); color: #fff; }
+    .search-bar-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      outline: none;
+      padding: 6px;
+      font-family: inherit;
+    }
+    .clear-input-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: var(--text-sub);
+      color: #fff;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .result-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .result-tab-btn {
+      background: transparent;
+      border: none;
+      padding: 11px 0;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text-sub);
+      cursor: pointer;
+      position: relative;
+    }
+    .result-tab-btn.active { color: var(--text-main); }
+    .result-tab-btn.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 3.5px;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+
+    .explore-section-title { font-size: 1rem; font-weight: 800; color: var(--primary); margin: 0 0 12px; }
+    .hot-words-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 520px) { .hot-words-grid { grid-template-columns: 1fr; } }
+    .hot-word-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--input-bg);
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+    }
+    .hot-word-item:hover { border-color: var(--primary); }
+    .rank-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .trend-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .trend-chip {
+      background: var(--input-bg);
+      border: 1.5px solid var(--border);
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .trend-chip:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .media-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .media-tile {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      background: var(--input-bg);
+    }
+    .media-tile img { width: 100%; height: 100%; object-fit: cover; }
+    .media-tile-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.6), transparent 55%);
+      color: #fff;
+      display: flex;
+      align-items: flex-end;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .user-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .user-item:last-child { border-bottom: none; }
+    .user-meta { min-width: 0; flex: 1; cursor: pointer; }
+    .user-meta .name { font-weight: 800; font-size: 0.94rem; }
+    .user-meta .sub { color: var(--text-sub); font-size: 0.78rem; }
+    .user-meta .bio-line { color: var(--text-main); font-size: 0.82rem; margin-top: 3px; white-space: pre-line; }
+
+    .profile-header-box {
+      background: var(--banner-grad);
+      border-radius: 18px;
+      padding: 22px 18px;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .profile-big-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .profile-bio {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin-bottom: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .stats-row {
+      display: flex;
+      justify-content: space-around;
+      background: var(--primary-soft);
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .empty-msg { text-align: center; color: var(--text-sub); padding: 28px 14px; font-weight: 700; }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 92vw; max-height: 88vh; border-radius: 16px; }
+
+    /* ログイン・新規登録モーダル */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .auth-modal {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .auth-tab {
+      border: 1.5px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text-sub);
+      border-radius: 14px;
+      padding: 9px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .auth-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .form-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-sub);
+      margin: 10px 0 4px;
+      display: block;
+    }
+    .auth-error {
+      color: #e53935;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 8px;
+      min-height: 1.2em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand" onclick="switchPage('home')">
+      <span>🐾 れいにゃんX</span>
+      <span class="brand-badge">Auth</span>
+    </div>
+
+    <div class="header-right">
+      <div class="account-bar" id="accountBar"></div>
+
+      <div class="mode-switcher">
+        <button id="theme-pink" class="mode-btn active" onclick="setTheme('pink')">🌸 ピンク</button>
+        <button id="theme-dark" class="mode-btn" onclick="setTheme('dark')">🌙 ダーク</button>
+        <button id="theme-cool" class="mode-btn" onclick="setTheme('cool')">💎 クール</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="homeSubtabs" class="feed-subtabs">
+      <button id="subtab-all" class="feed-subtab active" onclick="setHomeFeed('all')">おすすめ</button>
+      <button id="subtab-following" class="feed-subtab" onclick="setHomeFeed('following')">フォロー中</button>
+    </div>
+
+    <div id="composerCard" class="card">
+      <div class="composer-header" id="composerAccountInfo"></div>
+      <div id="composerBody">
+        <textarea id="postInput" rows="3" maxlength="500" placeholder="いまどうしてる？🐾 改行・#ハッシュタグ・📷画像も自動保存されるよ！"></textarea>
+
+        <div id="imagePreviewArea" style="display:none;">
+          <div class="img-preview-wrap">
+            <img id="imagePreviewImg" src="" alt="preview" />
+            <button class="img-remove-btn" onclick="clearSelectedImage()">✕</button>
+          </div>
+        </div>
+
+        <div class="composer-actions">
+          <div class="tools-left">
+            <label class="upload-label">
+              📷 画像
+              <input type="file" id="imageInput" accept="image/*" style="display:none;" onchange="handleImageSelect(event)" />
+            </label>
+            <button class="stamp-btn" onclick="insertTagTemplate()">＃タグ</button>
+            <button class="stamp-btn" onclick="addEmoji('🐾')">🐾</button>
+            <button class="stamp-btn" onclick="addEmoji('🎀')">🎀</button>
+            <button class="stamp-btn" onclick="addEmoji('💖')">💖</button>
+            <button class="stamp-btn" onclick="addEmoji('🍜')">🍜</button>
+            <button class="stamp-btn" onclick="addEmoji('🥟')">🥟</button>
+          </div>
+          <button class="post-btn" onclick="createPost()">ポストする</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="exploreView" style="display:none;"></div>
+    <div id="profileView" style="display:none;"></div>
+    <div id="timeline"></div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button id="nav-home" class="nav-icon-btn active" onclick="switchPage('home')" title="ホーム">
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5L12 3l9 7.5"></path>
+        <path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"></path>
+      </svg>
+    </button>
+    <button id="nav-explore" class="nav-icon-btn" onclick="switchPage('explore')" title="検索・発見">
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+      </svg>
+    </button>
+    <button id="nav-profile" class="nav-icon-btn" onclick="openMyProfile()" title="プロフィール">
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21a8 8 0 0 0-16 0"></path>
+        <circle cx="12" cy="8" r="4.5"></circle>
+      </svg>
+    </button>
+  </nav>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="zoomed" />
+  </div>
+
+  <!-- ログイン・新規登録モーダル -->
+  <div id="authModalBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeAuthModal()">
+    <div class="auth-modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong style="font-size:1.08rem; color:var(--primary);">🐾 れいにゃんX アカウント</strong>
+        <button class="clear-input-btn" onclick="closeAuthModal()">✕</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="authTabLogin" class="auth-tab active" onclick="setAuthMode('login')">ログイン</button>
+        <button id="authTabRegister" class="auth-tab" onclick="setAuthMode('register')">新規登録</button>
+      </div>
+
+      <label class="form-label">ユーザーID（重複不可・英数字など）</label>
+      <input id="authHandle" class="text-input" placeholder="例: @reinyan" />
+
+      <div id="registerExtraFields" style="display:none;">
+        <label class="form-label">表示名（あとから変更OK）</label>
+        <input id="authDisplayName" class="text-input" placeholder="例: れいにゃん" />
+
+        <label class="form-label">アイコン絵文字</label>
+        <input id="authAvatar" class="text-input" value="🐱" maxlength="4" />
+      </div>
+
+      <label class="form-label">パスワード（4文字以上）</label>
+      <input id="authPassword" type="password" class="text-input" placeholder="パスワードを入力" onkeydown="if(event.key==='Enter') submitAuth()" />
+
+      <div id="authError" class="auth-error"></div>
+
+      <button id="authSubmitBtn" class="post-btn" style="width:100%; margin-top:12px;" onclick="submitAuth()">ログインする</button>
+    </div>
+  </div>
 
   <script>
-    sap.ui.getCore().attachInit(() => {
-      sap.ushell.Container
-        .createRenderer('fiori2', true)
-        .then(renderer => renderer.placeAt('content'))
-    })
+    let users = [];
+    let posts = [];
+    let currentPage = 'home';
+    let homeFeedMode = 'all';
+    let selectedProfileId = null;
+
+    let activeSearchQuery = '';
+    let searchResultTab = 'top';
+
+    let openReplyBoxId = null;
+    let editingBio = false;
+    let pendingImageDataUrl = '';
+    let authMode = 'login';
+    const likingInFlight = new Set();
+
+    const HOT_WORDS = [
+      { word: '#バーミヤン', desc: '中華飲み・ハッピーアワー話題' },
+      { word: '#中華開拓', desc: '小籠包・餃子・町中華スポット' },
+      { word: '#カフェ巡り', desc: '週末スイーツ＆新作タルト' },
+      { word: '#SAPBTP', desc: 'テクノロジー・CAP開発' },
+      { word: '二郎', desc: '深夜のラーメン・飯テロ' },
+      { word: '#れいにゃんX', desc: 'トレンドピックアップ' }
+    ];
+    const HASHTAG_REGEX = /[#＃]([a-zA-Z0-9_\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFFー]+)/g;
+
+    function normalizeNewlines(str) { return String(str || '').replace(/\\n/g, '\n'); }
+
+    function formatPostTime(isoStr) {
+      if (!isoStr) return '';
+      const date = new Date(isoStr);
+      if (isNaN(date.getTime())) return '';
+      const diffSec = Math.floor((Date.now() - date.getTime()) / 1000);
+      if (diffSec < 60) return 'たった今';
+      if (diffSec < 3600) return `${Math.floor(diffSec / 60)}分前`;
+      if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}時間前`;
+      const m = date.getMonth() + 1;
+      const d = date.getDate();
+      const hh = String(date.getHours()).padStart(2, '0');
+      const mm = String(date.getMinutes()).padStart(2, '0');
+      return `${m}月${d}日 ${hh}:${mm}`;
+    }
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('reinyan-theme', theme);
+      ['pink', 'dark', 'cool'].forEach(t => {
+        document.getElementById('theme-' + t).classList.toggle('active', t === theme);
+      });
+    }
+    const savedTheme = localStorage.getItem('reinyan-theme');
+    if (savedTheme) setTheme(savedTheme);
+
+    function getAvatar(u) {
+      if (u && u.avatar) return u.avatar;
+      const h = u?.handle || '';
+      if (h.includes('lein')) return '🐈‍⬛';
+      if (h.includes('reinyan')) return '🐱';
+      return '🐾';
+    }
+
+    // ログイン中のユーザーを取得（未ログインなら null）
+    function getCurrentUser() {
+      const savedId = localStorage.getItem('reinyan-logged-in-id');
+      if (!savedId) return null;
+      return users.find(u => u.ID === savedId) || null;
+    }
+
+    function isActiveUser(userId) {
+      const me = getCurrentUser();
+      return !!(me && me.ID === userId);
+    }
+
+    function openAuthModal(mode = 'login') {
+      setAuthMode(mode);
+      document.getElementById('authError').textContent = '';
+      document.getElementById('authPassword').value = '';
+      document.getElementById('authModalBackdrop').classList.add('open');
+      setTimeout(() => document.getElementById('authHandle').focus(), 50);
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModalBackdrop').classList.remove('open');
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      document.getElementById('authTabLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('authTabRegister').classList.toggle('active', mode === 'register');
+      document.getElementById('registerExtraFields').style.display = mode === 'register' ? 'block' : 'none';
+      document.getElementById('authSubmitBtn').textContent = mode === 'register' ? 'アカウントを作成する' : 'ログインする';
+      document.getElementById('authError').textContent = '';
+    }
+
+    async function submitAuth() {
+      const handle = document.getElementById('authHandle').value.trim();
+      const password = document.getElementById('authPassword').value;
+      const displayName = document.getElementById('authDisplayName').value.trim();
+      const avatar = document.getElementById('authAvatar').value.trim() || '🐾';
+      const errEl = document.getElementById('authError');
+      errEl.textContent = '';
+
+      const endpoint = authMode === 'register' ? '/api/register' : '/api/login';
+      const payload = authMode === 'register'
+        ? { handle, displayName, password, avatar }
+        : { handle, password };
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          errEl.textContent = data.error?.message || '処理に失敗しました。';
+          return;
+        }
+        localStorage.setItem('reinyan-logged-in-id', data.ID);
+        closeAuthModal();
+        await loadAll();
+      } catch (e) {
+        errEl.textContent = '通信エラーが発生しました。';
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('reinyan-logged-in-id');
+      editingBio = false;
+      renderAccountBar();
+      renderComposerHeader();
+      if (currentPage === 'profile') renderProfileView();
+      renderTimeline();
+    }
+
+    function renderAccountBar() {
+      const bar = document.getElementById('accountBar');
+      const me = getCurrentUser();
+      if (me) {
+        bar.innerHTML = `
+          <span style="cursor:pointer;" onclick="openMyProfile()">${getAvatar(me)} ${escapeHtml(me.displayName)}</span>
+          <button class="auth-mini-btn outline" onclick="logout()">ログアウト</button>
+        `;
+      } else {
+        bar.innerHTML = `
+          <button class="auth-mini-btn" onclick="openAuthModal('login')">ログイン</button>
+          <button class="auth-mini-btn outline" onclick="openAuthModal('register')">新規登録</button>
+        `;
+      }
+    }
+
+    function getLikedUserIds(post) {
+      if (!post || !post.likedBy) return [];
+      return String(post.likedBy).split(',').map(s => s.trim()).filter(Boolean);
+    }
+
+    function hasCurrentUserLiked(post) {
+      const me = getCurrentUser();
+      if (!me) return false;
+      return getLikedUserIds(post).includes(me.ID);
+    }
+
+    function renderComposerHeader() {
+      const me = getCurrentUser();
+      const headerEl = document.getElementById('composerAccountInfo');
+      const bodyEl = document.getElementById('composerBody');
+
+      if (!me) {
+        headerEl.innerHTML = `
+          <div style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <span style="color:var(--text-sub);">ポストするにはログインしてね🐾</span>
+            <div style="display:flex; gap:6px;">
+              <button class="post-btn" style="padding:6px 14px; font-size:0.82rem;" onclick="openAuthModal('login')">ログイン</button>
+              <button class="action-btn" onclick="openAuthModal('register')">新規登録</button>
+            </div>
+          </div>
+        `;
+        bodyEl.style.display = 'none';
+        return;
+      }
+
+      bodyEl.style.display = 'block';
+      headerEl.innerHTML = `
+        <div class="avatar" style="width:36px;height:36px;font-size:1.15rem;" onclick="openMyProfile()">${getAvatar(me)}</div>
+        <span>${escapeHtml(me.displayName)} <span style="color:var(--text-sub);font-weight:600;font-size:0.8rem;">${escapeHtml(me.handle)}</span></span>
+      `;
+    }
+
+    function switchPage(page) {
+      currentPage = page;
+      document.getElementById('nav-home').classList.toggle('active', page === 'home');
+      document.getElementById('nav-explore').classList.toggle('active', page === 'explore');
+      document.getElementById('nav-profile').classList.toggle('active', page === 'profile');
+
+      document.getElementById('homeSubtabs').style.display = page === 'home' ? 'grid' : 'none';
+      document.getElementById('composerCard').style.display = page === 'home' ? 'block' : 'none';
+      document.getElementById('exploreView').style.display = page === 'explore' ? 'block' : 'none';
+      document.getElementById('profileView').style.display = page === 'profile' ? 'block' : 'none';
+
+      if (page === 'explore') renderExploreView();
+      if (page === 'profile') renderProfileView();
+      renderTimeline();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setHomeFeed(mode) {
+      homeFeedMode = mode;
+      document.getElementById('subtab-all').classList.toggle('active', mode === 'all');
+      document.getElementById('subtab-following').classList.toggle('active', mode === 'following');
+      renderTimeline();
+    }
+
+    function openProfile(userId) {
+      selectedProfileId = userId;
+      editingBio = false;
+      switchPage('profile');
+    }
+
+    function openMyProfile() {
+      const me = getCurrentUser();
+      if (!me) {
+        openAuthModal('login');
+        return;
+      }
+      openProfile(me.ID);
+    }
+
+    function executeSearch(query) {
+      const q = String(query || '').trim();
+      if (!q) return backToExploreHome();
+      activeSearchQuery = q;
+      searchResultTab = 'top';
+      if (currentPage !== 'explore') {
+        switchPage('explore');
+      } else {
+        renderExploreView();
+        renderTimeline();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function filterByTag(tag) { executeSearch('#' + tag); }
+
+    function backToExploreHome() {
+      activeSearchQuery = '';
+      searchResultTab = 'top';
+      renderExploreView();
+      renderTimeline();
+    }
+
+    function setSearchResultTab(tab) {
+      searchResultTab = tab;
+      renderExploreView();
+      renderTimeline();
+    }
+
+    function addEmoji(emoji) {
+      const input = document.getElementById('postInput');
+      input.value += emoji;
+      input.focus();
+    }
+    function insertTagTemplate() {
+      const input = document.getElementById('postInput');
+      const prefix = input.value && !input.value.endsWith(' ') && !input.value.endsWith('\n') ? ' #' : '#';
+      input.value += prefix;
+      input.focus();
+    }
+    function handleImageSelect(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 900;
+          let w = img.width, h = img.height;
+          if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          pendingImageDataUrl = canvas.toDataURL('image/jpeg', 0.7);
+          document.getElementById('imagePreviewImg').src = pendingImageDataUrl;
+          document.getElementById('imagePreviewArea').style.display = 'block';
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+    function clearSelectedImage() {
+      pendingImageDataUrl = '';
+      document.getElementById('imageInput').value = '';
+      document.getElementById('imagePreviewArea').style.display = 'none';
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+    async function loadAll() {
+      const [uRes, pRes] = await Promise.all([fetch('/api/Users'), fetch('/api/Posts')]);
+      const uData = await uRes.json();
+      const pData = await pRes.json();
+      users = (uData.value || []).map(u => ({ ...u, bio: normalizeNewlines(u.bio) }));
+      posts = (pData.value || []).map(p => ({ ...p, content: normalizeNewlines(p.content) })).sort((a, b) => {
+        if (a.createdAt && b.createdAt) return b.createdAt.localeCompare(a.createdAt);
+        if (a.createdAt) return -1;
+        if (b.createdAt) return 1;
+        return 0;
+      });
+      renderAccountBar();
+      renderComposerHeader();
+      if (currentPage === 'explore') renderExploreView();
+      if (currentPage === 'profile') renderProfileView();
+      renderTimeline();
+    }
+
+    function extractTags(text) {
+      if (!text) return [];
+      const found = [];
+      let m;
+      const re = new RegExp(HASHTAG_REGEX.source, 'g');
+      while ((m = re.exec(text)) !== null) found.push(m[1]);
+      return found;
+    }
+
+    function formatContentWithTags(text) {
+      const escaped = escapeHtml(normalizeNewlines(text || ''));
+      return escaped.replace(HASHTAG_REGEX, (match, tag) => {
+        const safeJsTag = tag.replace(/'/g, "\\'");
+        return `<span class="hashtag-link" onclick="filterByTag('${safeJsTag}')">#${tag}</span>`;
+      });
+    }
+
+    function renderExploreView() {
+      const el = document.getElementById('exploreView');
+
+      if (activeSearchQuery) {
+        const kw = activeSearchQuery.toLowerCase().replace(/^[#＃]/, '');
+        const matchedUsers = users.filter(u =>
+          (u.displayName || '').toLowerCase().includes(kw) ||
+          (u.handle || '').toLowerCase().includes(kw) ||
+          (u.bio || '').toLowerCase().includes(kw)
+        );
+
+        el.innerHTML = `
+          <div class="search-top-card">
+            <button class="back-circle-btn" onclick="backToExploreHome()" title="検索トップへ戻る">←</button>
+            <input id="exploreSearchInput" class="search-bar-input" value="${escapeAttr(activeSearchQuery)}" placeholder="キーワードや #タグ を検索" onkeydown="if(event.key==='Enter') executeSearch(this.value)" />
+            <button class="clear-input-btn" onclick="backToExploreHome()" title="クリア">✕</button>
+            <button class="post-btn" style="padding:7px 16px;font-size:0.84rem;" onclick="executeSearch(document.getElementById('exploreSearchInput').value)">検索</button>
+          </div>
+
+          <div class="result-tabs">
+            <button class="result-tab-btn ${searchResultTab === 'top' ? 'active' : ''}" onclick="setSearchResultTab('top')">話題のポスト</button>
+            <button class="result-tab-btn ${searchResultTab === 'media' ? 'active' : ''}" onclick="setSearchResultTab('media')">メディア</button>
+            <button class="result-tab-btn ${searchResultTab === 'users' ? 'active' : ''}" onclick="setSearchResultTab('users')">アカウント (${matchedUsers.length})</button>
+          </div>
+
+          ${searchResultTab === 'users' ? `
+            <div class="card">
+              ${matchedUsers.length ? matchedUsers.map(u => {
+                const mine = isActiveUser(u.ID);
+                return `
+                  <div class="user-item">
+                    <div class="avatar" style="width:44px;height:44px;font-size:1.35rem;" onclick="openProfile('${u.ID}')">${getAvatar(u)}</div>
+                    <div class="user-meta" onclick="openProfile('${u.ID}')">
+                      <div class="name">${escapeHtml(u.displayName)}</div>
+                      <div class="sub">${escapeHtml(u.handle)} ・ フォロワー ${u.followers || 0}</div>
+                      ${u.bio ? `<div class="bio-line">${escapeHtml(u.bio)}</div>` : ''}
+                    </div>
+                    ${!mine ? `
+                      <button class="follow-btn ${u.isFollowing ? 'following' : ''}" onclick="toggleFollow('${u.ID}')">
+                        ${u.isFollowing ? 'フォロー中' : '＋ フォロー'}
+                      </button>
+                    ` : '<span class="me-badge">あなた</span>'}
+                  </div>
+                `;
+              }).join('') : '<div class="empty-msg">一致するアカウントが見つかりませんでした🐾</div>'}
+            </div>
+          ` : ''}
+        `;
+        return;
+      }
+
+      const counts = {};
+      posts.forEach(p => extractTags(p.content).forEach(t => { counts[t] = (counts[t] || 0) + 1; }));
+      const sortedTags = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      const imagePosts = posts.filter(p => p.imageUrl);
+      const otherUsers = users.filter(u => !isActiveUser(u.ID));
+
+      el.innerHTML = `
+        <div class="search-top-card">
+          <span style="padding-left:8px;font-size:1.1rem;">🔍</span>
+          <input id="exploreSearchInput" class="search-bar-input" placeholder="れいにゃんXを検索（ワード・#タグ・アカウント）" onkeydown="if(event.key==='Enter') executeSearch(this.value)" />
+          <button class="post-btn" style="padding:7px 16px;font-size:0.84rem;" onclick="executeSearch(document.getElementById('exploreSearchInput').value)">検索</button>
+        </div>
+
+        <div class="card">
+          <h3 class="explore-section-title">📈 急上昇ワード</h3>
+          <div class="hot-words-grid">
+            ${HOT_WORDS.map((item, i) => `
+              <div class="hot-word-item" onclick="executeSearch('${item.word.replace(/'/g, "\\'")}')">
+                <div class="rank-num">${i + 1}</div>
+                <div style="min-width:0;">
+                  <div style="font-weight:800; font-size:0.9rem;">${escapeHtml(item.word)}</div>
+                  <div style="font-size:0.74rem; color:var(--text-sub);">${escapeHtml(item.desc)}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="explore-section-title">🔥 トレンドハッシュタグ</h3>
+          <div class="trend-tags">
+            ${sortedTags.length ? sortedTags.map(([tag, cnt]) => {
+              const safeJsTag = tag.replace(/'/g, "\\'");
+              return `<button class="trend-chip" onclick="filterByTag('${safeJsTag}')">#${escapeHtml(tag)} <span style="opacity:0.75;font-size:0.75rem;">${cnt}件</span></button>`;
+            }).join('') : '<span style="color:var(--text-sub);font-size:0.85rem;">まだタグがありません🐾</span>'}
+          </div>
+        </div>
+
+        ${imagePosts.length ? `
+          <div class="card">
+            <h3 class="explore-section-title">📷 みんなの写真・メディア</h3>
+            <div class="media-grid">
+              ${imagePosts.map(p => {
+                const author = users.find(u => u.ID === p.author_ID);
+                return `
+                  <div class="media-tile" onclick="openLightbox('${escapeAttr(p.imageUrl)}')">
+                    <img src="${escapeAttr(p.imageUrl)}" alt="media" />
+                    <div class="media-tile-overlay">
+                      <span>${getAvatar(author)} ${escapeHtml(author?.displayName || '')} ・ 🩷${p.likes || 0}</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="card">
+          <h3 class="explore-section-title">✨ おすすめアカウント</h3>
+          <div>
+            ${otherUsers.map(u => `
+              <div class="user-item">
+                <div class="avatar" style="width:44px;height:44px;font-size:1.35rem;" onclick="openProfile('${u.ID}')">${getAvatar(u)}</div>
+                <div class="user-meta" onclick="openProfile('${u.ID}')">
+                  <div class="name">${escapeHtml(u.displayName)}</div>
+                  <div class="sub">${escapeHtml(u.handle)} ・ フォロワー ${u.followers || 0}</div>
+                  ${u.bio ? `<div class="bio-line">${escapeHtml(u.bio)}</div>` : ''}
+                </div>
+                <button class="follow-btn ${u.isFollowing ? 'following' : ''}" onclick="toggleFollow('${u.ID}')">
+                  ${u.isFollowing ? 'フォロー中' : '＋ フォロー'}
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProfileView() {
+      const u = users.find(x => x.ID === selectedProfileId) || getCurrentUser();
+      if (!u) {
+        document.getElementById('profileView').innerHTML = `<div class="card empty-msg">ログインするとプロフィールを表示できます🐾</div>`;
+        return;
+      }
+      const owned = isActiveUser(u.ID);
+      const userPostsCount = posts.filter(p => p.author_ID === u.ID && !p.parentId).length;
+      const userRepliesCount = posts.filter(p => p.author_ID === u.ID && p.parentId).length;
+      const followingCount = users.filter(x => !isActiveUser(x.ID) && x.isFollowing).length;
+
+      document.getElementById('profileView').innerHTML = `
+        <div class="card">
+          <div class="profile-header-box">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+              <div class="profile-big-avatar">${getAvatar(u)}</div>
+              <div style="display:flex; gap:8px;">
+                ${owned ? `
+                  <button class="action-btn" style="color:#333;background:#fff;" onclick="editingBio=!editingBio;renderProfileView()">✏️ プロフィール編集</button>
+                ` : `
+                  <button class="follow-btn ${u.isFollowing ? 'following' : ''}" style="background:#fff; color:#333; border:none; padding:7px 16px;" onclick="toggleFollow('${u.ID}')">
+                    ${u.isFollowing ? '💖 フォロー中' : '＋ フォローする'}
+                  </button>
+                `}
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:1.3rem; font-weight:800;">${escapeHtml(u.displayName)}</span>
+            </div>
+            <div style="font-size:0.9rem; opacity:0.92;">${escapeHtml(u.handle)}</div>
+          </div>
+
+          ${editingBio && owned ? `
+            <div style="margin-bottom:14px;">
+              <div style="font-size:0.82rem; font-weight:700; margin-bottom:4px;">表示名</div>
+              <input id="editNameInput" class="text-input" value="${escapeAttr(u.displayName)}" style="margin-bottom:10px;" />
+              <div style="font-size:0.82rem; font-weight:700; margin-bottom:4px;">自己紹介（Enterで改行できます🐾）</div>
+              <textarea id="editBioInput" rows="4"></textarea>
+              <div style="margin-top:8px; display:flex; gap:8px; justify-content:flex-end;">
+                <button class="action-btn" onclick="editingBio=false;renderProfileView()">キャンセル</button>
+                <button class="post-btn" onclick="saveProfile('${u.ID}')">保存する</button>
+              </div>
+            </div>
+          ` : `
+            <div class="profile-bio">${formatContentWithTags(u.bio || '自己紹介はまだありません🐾')}</div>
+          `}
+
+          <div class="stats-row">
+            ${owned ? `<div style="cursor:pointer;" onclick="setHomeFeed('following');switchPage('home')">💖 フォロー中 ${followingCount}</div>` : ''}
+            <div>👥 フォロワー ${u.followers || 0}</div>
+            <div>📝 ポスト ${userPostsCount}</div>
+            <div>💬 返信 ${userRepliesCount}</div>
+          </div>
+        </div>
+      `;
+
+      if (editingBio && owned) {
+        const bioEl = document.getElementById('editBioInput');
+        if (bioEl) bioEl.value = normalizeNewlines(u.bio || '');
+      }
+    }
+
+    async function saveProfile(userId) {
+      if (!isActiveUser(userId)) return;
+      const displayName = document.getElementById('editNameInput').value.trim();
+      const bio = document.getElementById('editBioInput').value;
+      if (!displayName) return;
+      await fetch(`/api/Users/${userId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ displayName, bio })
+      });
+      editingBio = false;
+      await loadAll();
+    }
+
+    function renderTimeline() {
+      const el = document.getElementById('timeline');
+
+      if (currentPage === 'explore') {
+        if (!activeSearchQuery || searchResultTab === 'users') {
+          el.innerHTML = '';
+          return;
+        }
+      }
+
+      const userMap = Object.fromEntries(users.map(u => [u.ID, u]));
+      const rootPosts = posts.filter(p => !p.parentId);
+      const repliesByParent = {};
+      posts.filter(p => p.parentId).forEach(r => {
+        if (!repliesByParent[r.parentId]) repliesByParent[r.parentId] = [];
+        repliesByParent[r.parentId].push(r);
+      });
+
+      let filtered = rootPosts;
+
+      if (currentPage === 'home' && homeFeedMode === 'following') {
+        filtered = filtered.filter(p => isActiveUser(p.author_ID) || userMap[p.author_ID]?.isFollowing);
+      } else if (currentPage === 'profile' && selectedProfileId) {
+        filtered = filtered.filter(p => p.author_ID === selectedProfileId);
+      } else if (currentPage === 'explore' && activeSearchQuery) {
+        const rawQ = activeSearchQuery.trim();
+        if (rawQ.startsWith('#') || rawQ.startsWith('＃')) {
+          const tagTarget = rawQ.slice(1);
+          filtered = filtered.filter(p => {
+            const inRoot = extractTags(p.content).includes(tagTarget);
+            const inReplies = (repliesByParent[p.ID] || []).some(r => extractTags(r.content).includes(tagTarget));
+            return inRoot || inReplies;
+          });
+        } else {
+          const kw = rawQ.toLowerCase();
+          filtered = filtered.filter(p => {
+            const u = userMap[p.author_ID];
+            const textMatch = (p.content || '').toLowerCase().includes(kw);
+            const replyMatch = (repliesByParent[p.ID] || []).some(r => (r.content || '').toLowerCase().includes(kw));
+            const userMatch = (u?.displayName || '').toLowerCase().includes(kw) || (u?.handle || '').toLowerCase().includes(kw);
+            return textMatch || replyMatch || userMatch;
+          });
+        }
+        if (searchResultTab === 'media') {
+          filtered = filtered.filter(p => !!p.imageUrl);
+        }
+      }
+
+      if (!filtered.length) {
+        el.innerHTML = `<div class="card empty-msg">一致するポストが見つかりませんでした 🐾</div>`;
+        return;
+      }
+
+      el.innerHTML = filtered.map(p => {
+        const u = userMap[p.author_ID] || { displayName: 'ゲスト', handle: '@guest', isFollowing: false };
+        const activeMine = isActiveUser(u.ID);
+        const liked = hasCurrentUserLiked(p);
+        const replies = (repliesByParent[p.ID] || []).slice().reverse();
+        const isReplyOpen = openReplyBoxId === p.ID;
+
+        return `
+          <div class="card post-card">
+            <div class="avatar" onclick="openProfile('${u.ID}')">${getAvatar(u)}</div>
+            <div class="post-body">
+              <div class="post-header">
+                <div class="author-info" onclick="openProfile('${u.ID}')">
+                  <span class="author-name">${escapeHtml(u.displayName)}</span>
+                  <span class="author-handle">${escapeHtml(u.handle)}</span>
+                  ${activeMine ? '<span class="me-badge">あなた</span>' : ''}
+                  ${p.createdAt ? `<span class="author-handle">・ ${formatPostTime(p.createdAt)}</span>` : ''}
+                </div>
+                ${(u.ID && !activeMine) ? `
+                  <button class="follow-btn ${u.isFollowing ? 'following' : ''}" onclick="toggleFollow('${u.ID}')">
+                    ${u.isFollowing ? 'フォロー中' : '＋ フォロー'}
+                  </button>
+                ` : ''}
+              </div>
+
+              ${p.content ? `<div class="post-content">${formatContentWithTags(p.content)}</div>` : '<div style="margin-top:8px;"></div>'}
+              ${p.imageUrl ? `<img class="post-image" src="${escapeAttr(p.imageUrl)}" alt="post image" onclick="openLightbox(this.src)" />` : ''}
+
+              <div class="post-footer">
+                <button class="action-btn ${liked ? 'liked' : ''}" onclick="toggleLike('${p.ID}')">
+                  ${liked ? '🩷' : '🤍'} ${p.likes || 0}
+                </button>
+                <button class="action-btn" onclick="toggleReplyBox('${p.ID}')">💬 返信 ${replies.length}</button>
+                ${activeMine ? `<button class="action-btn" onclick="deletePost('${p.ID}')">🗑️ 削除</button>` : ''}
+              </div>
+
+              ${(replies.length > 0 || isReplyOpen) ? `
+                <div class="replies-area">
+                  ${replies.map(r => {
+                    const ru = userMap[r.author_ID] || { displayName: 'ゲスト', handle: '@guest' };
+                    const isOwnedReply = isActiveUser(ru.ID);
+                    const rLiked = hasCurrentUserLiked(r);
+                    return `
+                      <div class="reply-item">
+                        <div class="avatar" style="width:32px;height:32px;font-size:1rem;" onclick="openProfile('${ru.ID}')">${getAvatar(ru)}</div>
+                        <div style="flex:1; min-width:0;">
+                          <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <div style="cursor:pointer;" onclick="openProfile('${ru.ID}')">
+                              <strong style="font-size:0.85rem;">${escapeHtml(ru.displayName)}</strong>
+                              <span style="color:var(--text-sub); font-size:0.78rem;">${escapeHtml(ru.handle)}</span>
+                              ${r.createdAt ? `<span style="color:var(--text-sub); font-size:0.75rem;">・ ${formatPostTime(r.createdAt)}</span>` : ''}
+                            </div>
+                            <div style="display:flex; gap:6px;">
+                              <button class="action-btn ${rLiked ? 'liked' : ''}" style="padding:2px 8px; font-size:0.75rem;" onclick="toggleLike('${r.ID}')">
+                                ${rLiked ? '🩷' : '🤍'} ${r.likes || 0}
+                              </button>
+                              ${isOwnedReply ? `<button class="action-btn" style="padding:2px 8px; font-size:0.75rem;" onclick="deletePost('${r.ID}')">🗑️</button>` : ''}
+                            </div>
+                          </div>
+                          <div style="margin-top:4px; white-space:pre-wrap;">${formatContentWithTags(r.content || '')}</div>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+
+                  ${isReplyOpen ? `
+                    <div class="reply-box">
+                      <input id="replyInput-${p.ID}" class="text-input" placeholder="${escapeHtml(u.displayName)} さんに返信を書く..." onkeydown="if(event.key==='Enter') sendReply('${p.ID}')" />
+                      <button class="post-btn" onclick="sendReply('${p.ID}')">返信</button>
+                    </div>
+                  ` : ''}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleReplyBox(postId) {
+      if (!getCurrentUser()) { openAuthModal('login'); return; }
+      openReplyBoxId = openReplyBoxId === postId ? null : postId;
+      renderTimeline();
+      if (openReplyBoxId) setTimeout(() => document.getElementById('replyInput-' + postId)?.focus(), 50);
+    }
+
+    async function sendReply(parentId) {
+      const me = getCurrentUser();
+      if (!me) { openAuthModal('login'); return; }
+      const input = document.getElementById('replyInput-' + parentId);
+      const content = input.value.trim();
+      if (!content) return;
+      await fetch('/api/Posts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ author_ID: me.ID, content, likes: 0, likedBy: '', parentId })
+      });
+      await loadAll();
+    }
+
+    async function createPost() {
+      const me = getCurrentUser();
+      if (!me) { openAuthModal('login'); return; }
+      const input = document.getElementById('postInput');
+      const content = input.value.trim();
+      if (!content && !pendingImageDataUrl) return;
+      await fetch('/api/Posts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ author_ID: me.ID, content, imageUrl: pendingImageDataUrl || null, likes: 0, likedBy: '' })
+      });
+      input.value = '';
+      localStorage.removeItem('reinyan-draft');
+      clearSelectedImage();
+      await loadAll();
+    }
+
+    async function toggleLike(id) {
+      const me = getCurrentUser();
+      if (!me) { openAuthModal('login'); return; }
+      if (likingInFlight.has(id)) return;
+      const target = posts.find(p => p.ID === id);
+      if (!target) return;
+
+      likingInFlight.add(id);
+      try {
+        const likedIds = getLikedUserIds(target);
+        const alreadyLiked = likedIds.includes(me.ID);
+        const nextIds = alreadyLiked ? likedIds.filter(uid => uid !== me.ID) : [...likedIds, me.ID];
+        const nextLikes = alreadyLiked ? Math.max(0, (target.likes || 1) - 1) : (target.likes || 0) + 1;
+        const nextLikedBy = nextIds.join(',');
+
+        target.likes = nextLikes;
+        target.likedBy = nextLikedBy;
+        renderTimeline();
+        if (currentPage === 'explore' && !activeSearchQuery) renderExploreView();
+
+        await fetch(`/api/Posts/${id}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ likes: nextLikes, likedBy: nextLikedBy })
+        });
+      } finally {
+        likingInFlight.delete(id);
+      }
+    }
+
+    async function deletePost(id) {
+      await fetch(`/api/Posts/${id}`, { method: 'DELETE' });
+      await loadAll();
+    }
+
+    async function toggleFollow(userId) {
+      if (!getCurrentUser()) { openAuthModal('login'); return; }
+      if (isActiveUser(userId)) return;
+      const u = users.find(x => x.ID === userId);
+      if (!u) return;
+      const nextFollow = !u.isFollowing;
+      const nextFollowers = nextFollow ? (u.followers || 0) + 1 : Math.max(0, (u.followers || 0) - 1);
+      u.isFollowing = nextFollow;
+      u.followers = nextFollowers;
+      if (currentPage === 'explore') renderExploreView();
+      if (currentPage === 'profile') renderProfileView();
+      renderTimeline();
+      await fetch(`/api/Users/${userId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ isFollowing: nextFollow, followers: nextFollowers })
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
+    }
+    function escapeAttr(str) { return String(str).replace(/"/g, '"'); }
+
+    const postInputEl = document.getElementById('postInput');
+    postInputEl.value = localStorage.getItem('reinyan-draft') || '';
+    postInputEl.addEventListener('input', () => localStorage.setItem('reinyan-draft', postInputEl.value));
+
+    loadAll();
   </script>
-</head>
-
-<body class="sapUiBody" id="content"></body>
-
+</body>
 </html>

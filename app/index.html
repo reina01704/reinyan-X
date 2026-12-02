@@ -103,22 +103,28 @@
     .account-bar {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       background: var(--input-bg);
       border: 1.5px solid var(--border);
       border-radius: 999px;
       padding: 4px 12px;
-    }
-    .account-bar-label { font-size: 0.74rem; color: var(--text-sub); font-weight: 700; }
-    select.user-select {
-      border: none;
-      background: transparent;
-      color: var(--text-main);
+      font-size: 0.83rem;
       font-weight: 800;
-      font-size: 0.85rem;
-      outline: none;
+    }
+    .auth-mini-btn {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.76rem;
+      font-weight: 800;
       cursor: pointer;
-      padding: 3px 2px;
+    }
+    .auth-mini-btn.outline {
+      background: transparent;
+      color: var(--text-sub);
+      border: 1px solid var(--border);
     }
 
     .mode-switcher {
@@ -647,20 +653,74 @@
     }
     .lightbox.open { display: flex; }
     .lightbox img { max-width: 92vw; max-height: 88vh; border-radius: 16px; }
+
+    /* ログイン・新規登録モーダル */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .auth-modal {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .auth-tab {
+      border: 1.5px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text-sub);
+      border-radius: 14px;
+      padding: 9px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .auth-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .form-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-sub);
+      margin: 10px 0 4px;
+      display: block;
+    }
+    .auth-error {
+      color: #e53935;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 8px;
+      min-height: 1.2em;
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="brand" onclick="switchPage('home')">
       <span>🐾 れいにゃんX</span>
-      <span class="brand-badge">Saved DB</span>
+      <span class="brand-badge">Auth</span>
     </div>
 
     <div class="header-right">
-      <div class="account-bar">
-        <span class="account-bar-label">アカウント切替:</span>
-        <select id="authorSelect" class="user-select" onchange="onAccountChange()"></select>
-      </div>
+      <div class="account-bar" id="accountBar"></div>
 
       <div class="mode-switcher">
         <button id="theme-pink" class="mode-btn active" onclick="setTheme('pink')">🌸 ピンク</button>
@@ -678,29 +738,31 @@
 
     <div id="composerCard" class="card">
       <div class="composer-header" id="composerAccountInfo"></div>
-      <textarea id="postInput" rows="3" maxlength="500" placeholder="いまどうしてる？🐾 改行・#ハッシュタグ・📷画像も自動保存されるよ！"></textarea>
+      <div id="composerBody">
+        <textarea id="postInput" rows="3" maxlength="500" placeholder="いまどうしてる？🐾 改行・#ハッシュタグ・📷画像も自動保存されるよ！"></textarea>
 
-      <div id="imagePreviewArea" style="display:none;">
-        <div class="img-preview-wrap">
-          <img id="imagePreviewImg" src="" alt="preview" />
-          <button class="img-remove-btn" onclick="clearSelectedImage()">✕</button>
+        <div id="imagePreviewArea" style="display:none;">
+          <div class="img-preview-wrap">
+            <img id="imagePreviewImg" src="" alt="preview" />
+            <button class="img-remove-btn" onclick="clearSelectedImage()">✕</button>
+          </div>
         </div>
-      </div>
 
-      <div class="composer-actions">
-        <div class="tools-left">
-          <label class="upload-label">
-            📷 画像
-            <input type="file" id="imageInput" accept="image/*" style="display:none;" onchange="handleImageSelect(event)" />
-          </label>
-          <button class="stamp-btn" onclick="insertTagTemplate()">＃タグ</button>
-          <button class="stamp-btn" onclick="addEmoji('🐾')">🐾</button>
-          <button class="stamp-btn" onclick="addEmoji('🎀')">🎀</button>
-          <button class="stamp-btn" onclick="addEmoji('💖')">💖</button>
-          <button class="stamp-btn" onclick="addEmoji('🍜')">🍜</button>
-          <button class="stamp-btn" onclick="addEmoji('🥟')">🥟</button>
+        <div class="composer-actions">
+          <div class="tools-left">
+            <label class="upload-label">
+              📷 画像
+              <input type="file" id="imageInput" accept="image/*" style="display:none;" onchange="handleImageSelect(event)" />
+            </label>
+            <button class="stamp-btn" onclick="insertTagTemplate()">＃タグ</button>
+            <button class="stamp-btn" onclick="addEmoji('🐾')">🐾</button>
+            <button class="stamp-btn" onclick="addEmoji('🎀')">🎀</button>
+            <button class="stamp-btn" onclick="addEmoji('💖')">💖</button>
+            <button class="stamp-btn" onclick="addEmoji('🍜')">🍜</button>
+            <button class="stamp-btn" onclick="addEmoji('🥟')">🥟</button>
+          </div>
+          <button class="post-btn" onclick="createPost()">ポストする</button>
         </div>
-        <button class="post-btn" onclick="createPost()">ポストする</button>
       </div>
     </div>
 
@@ -734,6 +796,39 @@
     <img id="lightboxImg" src="" alt="zoomed" />
   </div>
 
+  <!-- ログイン・新規登録モーダル -->
+  <div id="authModalBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeAuthModal()">
+    <div class="auth-modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong style="font-size:1.08rem; color:var(--primary);">🐾 れいにゃんX アカウント</strong>
+        <button class="clear-input-btn" onclick="closeAuthModal()">✕</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="authTabLogin" class="auth-tab active" onclick="setAuthMode('login')">ログイン</button>
+        <button id="authTabRegister" class="auth-tab" onclick="setAuthMode('register')">新規登録</button>
+      </div>
+
+      <label class="form-label">ユーザーID（重複不可・英数字など）</label>
+      <input id="authHandle" class="text-input" placeholder="例: @reinyan" />
+
+      <div id="registerExtraFields" style="display:none;">
+        <label class="form-label">表示名（あとから変更OK）</label>
+        <input id="authDisplayName" class="text-input" placeholder="例: れいにゃん" />
+
+        <label class="form-label">アイコン絵文字</label>
+        <input id="authAvatar" class="text-input" value="🐱" maxlength="4" />
+      </div>
+
+      <label class="form-label">パスワード（4文字以上）</label>
+      <input id="authPassword" type="password" class="text-input" placeholder="パスワードを入力" onkeydown="if(event.key==='Enter') submitAuth()" />
+
+      <div id="authError" class="auth-error"></div>
+
+      <button id="authSubmitBtn" class="post-btn" style="width:100%; margin-top:12px;" onclick="submitAuth()">ログインする</button>
+    </div>
+  </div>
+
   <script>
     let users = [];
     let posts = [];
@@ -747,6 +842,7 @@
     let openReplyBoxId = null;
     let editingBio = false;
     let pendingImageDataUrl = '';
+    let authMode = 'login';
     const likingInFlight = new Set();
 
     const HOT_WORDS = [
@@ -794,26 +890,94 @@
       return '🐾';
     }
 
-    function getMyAccounts() {
-      return users.filter(u => u.isMine);
-    }
-
+    // ログイン中のユーザーを取得（未ログインなら null）
     function getCurrentUser() {
-      const myAccs = getMyAccounts();
-      const sel = document.getElementById('authorSelect');
-      return myAccs.find(u => u.ID === sel?.value) || myAccs[0] || users[0];
+      const savedId = localStorage.getItem('reinyan-logged-in-id');
+      if (!savedId) return null;
+      return users.find(u => u.ID === savedId) || null;
     }
 
-    // 現在操作中のアカウントかどうか
     function isActiveUser(userId) {
       const me = getCurrentUser();
-      return me && me.ID === userId;
+      return !!(me && me.ID === userId);
     }
 
-    // 自分が所有している2アカウント（れいにゃん / lein_0.）かどうか
-    function isOwnedByMe(userId) {
-      const u = users.find(x => x.ID === userId);
-      return !!(u && u.isMine);
+    function openAuthModal(mode = 'login') {
+      setAuthMode(mode);
+      document.getElementById('authError').textContent = '';
+      document.getElementById('authPassword').value = '';
+      document.getElementById('authModalBackdrop').classList.add('open');
+      setTimeout(() => document.getElementById('authHandle').focus(), 50);
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModalBackdrop').classList.remove('open');
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      document.getElementById('authTabLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('authTabRegister').classList.toggle('active', mode === 'register');
+      document.getElementById('registerExtraFields').style.display = mode === 'register' ? 'block' : 'none';
+      document.getElementById('authSubmitBtn').textContent = mode === 'register' ? 'アカウントを作成する' : 'ログインする';
+      document.getElementById('authError').textContent = '';
+    }
+
+    async function submitAuth() {
+      const handle = document.getElementById('authHandle').value.trim();
+      const password = document.getElementById('authPassword').value;
+      const displayName = document.getElementById('authDisplayName').value.trim();
+      const avatar = document.getElementById('authAvatar').value.trim() || '🐾';
+      const errEl = document.getElementById('authError');
+      errEl.textContent = '';
+
+      const endpoint = authMode === 'register' ? '/api/register' : '/api/login';
+      const payload = authMode === 'register'
+        ? { handle, displayName, password, avatar }
+        : { handle, password };
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          errEl.textContent = data.error?.message || '処理に失敗しました。';
+          return;
+        }
+        localStorage.setItem('reinyan-logged-in-id', data.ID);
+        closeAuthModal();
+        await loadAll();
+      } catch (e) {
+        errEl.textContent = '通信エラーが発生しました。';
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('reinyan-logged-in-id');
+      editingBio = false;
+      renderAccountBar();
+      renderComposerHeader();
+      if (currentPage === 'profile') renderProfileView();
+      renderTimeline();
+    }
+
+    function renderAccountBar() {
+      const bar = document.getElementById('accountBar');
+      const me = getCurrentUser();
+      if (me) {
+        bar.innerHTML = `
+          <span style="cursor:pointer;" onclick="openMyProfile()">${getAvatar(me)} ${escapeHtml(me.displayName)}</span>
+          <button class="auth-mini-btn outline" onclick="logout()">ログアウト</button>
+        `;
+      } else {
+        bar.innerHTML = `
+          <button class="auth-mini-btn" onclick="openAuthModal('login')">ログイン</button>
+          <button class="auth-mini-btn outline" onclick="openAuthModal('register')">新規登録</button>
+        `;
+      }
     }
 
     function getLikedUserIds(post) {
@@ -827,26 +991,29 @@
       return getLikedUserIds(post).includes(me.ID);
     }
 
-    function onAccountChange() {
-      localStorage.setItem('reinyan-active-user', document.getElementById('authorSelect').value);
-      editingBio = false;
-      renderComposerHeader();
-      if (currentPage === 'profile') {
-        selectedProfileId = getCurrentUser()?.ID;
-        renderProfileView();
-      } else if (currentPage === 'explore') {
-        renderExploreView();
-      }
-      renderTimeline();
-    }
-
     function renderComposerHeader() {
       const me = getCurrentUser();
-      if (!me) return;
-      document.getElementById('composerAccountInfo').innerHTML = `
+      const headerEl = document.getElementById('composerAccountInfo');
+      const bodyEl = document.getElementById('composerBody');
+
+      if (!me) {
+        headerEl.innerHTML = `
+          <div style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <span style="color:var(--text-sub);">ポストするにはログインしてね🐾</span>
+            <div style="display:flex; gap:6px;">
+              <button class="post-btn" style="padding:6px 14px; font-size:0.82rem;" onclick="openAuthModal('login')">ログイン</button>
+              <button class="action-btn" onclick="openAuthModal('register')">新規登録</button>
+            </div>
+          </div>
+        `;
+        bodyEl.style.display = 'none';
+        return;
+      }
+
+      bodyEl.style.display = 'block';
+      headerEl.innerHTML = `
         <div class="avatar" style="width:36px;height:36px;font-size:1.15rem;" onclick="openMyProfile()">${getAvatar(me)}</div>
         <span>${escapeHtml(me.displayName)} <span style="color:var(--text-sub);font-weight:600;font-size:0.8rem;">${escapeHtml(me.handle)}</span></span>
-        ${me.isSubAccount ? '<span class="sub-pill">サブ垢</span>' : '<span class="sub-pill">本垢</span>'}
       `;
     }
 
@@ -882,7 +1049,11 @@
 
     function openMyProfile() {
       const me = getCurrentUser();
-      openProfile(me ? me.ID : users[0]?.ID);
+      if (!me) {
+        openAuthModal('login');
+        return;
+      }
+      openProfile(me.ID);
     }
 
     function executeSearch(query) {
@@ -969,28 +1140,11 @@
         if (b.createdAt) return 1;
         return 0;
       });
-      renderUserSelect();
+      renderAccountBar();
       renderComposerHeader();
       if (currentPage === 'explore') renderExploreView();
       if (currentPage === 'profile') renderProfileView();
       renderTimeline();
-    }
-
-    // ログイン切替ドロップダウンには「れいにゃん」と「lein_0.」の2つだけを表示！
-    function renderUserSelect() {
-      const select = document.getElementById('authorSelect');
-      const saved = localStorage.getItem('reinyan-active-user');
-      const prev = select.value || saved;
-      const myAccs = getMyAccounts().sort((a, b) => (a.isSubAccount ? 1 : 0) - (b.isSubAccount ? 1 : 0));
-
-      select.innerHTML = myAccs.map(u => {
-        const badge = u.isSubAccount ? ' [サブ垢]' : ' [本垢]';
-        return `<option value="${u.ID}">${getAvatar(u)} ${escapeHtml(u.displayName)}${badge}</option>`;
-      }).join('');
-
-      if (prev && myAccs.some(u => u.ID === prev)) {
-        select.value = prev;
-      }
     }
 
     function extractTags(text) {
@@ -1038,12 +1192,12 @@
           ${searchResultTab === 'users' ? `
             <div class="card">
               ${matchedUsers.length ? matchedUsers.map(u => {
-                const mine = isOwnedByMe(u.ID);
+                const mine = isActiveUser(u.ID);
                 return `
                   <div class="user-item">
                     <div class="avatar" style="width:44px;height:44px;font-size:1.35rem;" onclick="openProfile('${u.ID}')">${getAvatar(u)}</div>
                     <div class="user-meta" onclick="openProfile('${u.ID}')">
-                      <div class="name">${escapeHtml(u.displayName)} ${u.isSubAccount ? '<span class="sub-pill">サブ垢</span>' : ''}</div>
+                      <div class="name">${escapeHtml(u.displayName)}</div>
                       <div class="sub">${escapeHtml(u.handle)} ・ フォロワー ${u.followers || 0}</div>
                       ${u.bio ? `<div class="bio-line">${escapeHtml(u.bio)}</div>` : ''}
                     </div>
@@ -1051,7 +1205,7 @@
                       <button class="follow-btn ${u.isFollowing ? 'following' : ''}" onclick="toggleFollow('${u.ID}')">
                         ${u.isFollowing ? 'フォロー中' : '＋ フォロー'}
                       </button>
-                    ` : '<span class="me-badge">マイアカウント</span>'}
+                    ` : '<span class="me-badge">あなた</span>'}
                   </div>
                 `;
               }).join('') : '<div class="empty-msg">一致するアカウントが見つかりませんでした🐾</div>'}
@@ -1065,7 +1219,7 @@
       posts.forEach(p => extractTags(p.content).forEach(t => { counts[t] = (counts[t] || 0) + 1; }));
       const sortedTags = Object.entries(counts).sort((a, b) => b[1] - a[1]);
       const imagePosts = posts.filter(p => p.imageUrl);
-      const otherUsers = users.filter(u => !u.isMine);
+      const otherUsers = users.filter(u => !isActiveUser(u.ID));
 
       el.innerHTML = `
         <div class="search-top-card">
@@ -1141,12 +1295,14 @@
 
     function renderProfileView() {
       const u = users.find(x => x.ID === selectedProfileId) || getCurrentUser();
-      if (!u) return;
-      const owned = isOwnedByMe(u.ID);
+      if (!u) {
+        document.getElementById('profileView').innerHTML = `<div class="card empty-msg">ログインするとプロフィールを表示できます🐾</div>`;
+        return;
+      }
+      const owned = isActiveUser(u.ID);
       const userPostsCount = posts.filter(p => p.author_ID === u.ID && !p.parentId).length;
       const userRepliesCount = posts.filter(p => p.author_ID === u.ID && p.parentId).length;
-      const followingCount = users.filter(x => !x.isMine && x.isFollowing).length;
-      const otherMyAcc = getMyAccounts().find(x => x.ID !== u.ID);
+      const followingCount = users.filter(x => !isActiveUser(x.ID) && x.isFollowing).length;
 
       document.getElementById('profileView').innerHTML = `
         <div class="card">
@@ -1165,7 +1321,6 @@
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
               <span style="font-size:1.3rem; font-weight:800;">${escapeHtml(u.displayName)}</span>
-              ${owned ? `<span style="background:rgba(255,255,255,0.25); padding:2px 9px; border-radius:999px; font-size:0.75rem; font-weight:800;">${u.isSubAccount ? 'サブ垢' : '本垢'}</span>` : ''}
             </div>
             <div style="font-size:0.9rem; opacity:0.92;">${escapeHtml(u.handle)}</div>
           </div>
@@ -1185,15 +1340,6 @@
             <div class="profile-bio">${formatContentWithTags(u.bio || '自己紹介はまだありません🐾')}</div>
           `}
 
-          ${owned && otherMyAcc ? `
-            <div style="margin:10px 0; padding:10px 12px; border-radius:14px; background:var(--input-bg); border:1px dashed var(--border); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-              <span style="font-size:0.8rem; color:var(--text-sub); font-weight:700;">🔄 ${otherMyAcc.isSubAccount ? 'サブ垢' : '本垢'}へ切替：</span>
-              <button class="action-btn" style="padding:4px 12px; font-size:0.8rem; color:var(--text-main);" onclick="document.getElementById('authorSelect').value='${otherMyAcc.ID}';onAccountChange()">
-                ${getAvatar(otherMyAcc)} ${escapeHtml(otherMyAcc.displayName)} に切り替える
-              </button>
-            </div>
-          ` : ''}
-
           <div class="stats-row">
             ${owned ? `<div style="cursor:pointer;" onclick="setHomeFeed('following');switchPage('home')">💖 フォロー中 ${followingCount}</div>` : ''}
             <div>👥 フォロワー ${u.followers || 0}</div>
@@ -1210,6 +1356,7 @@
     }
 
     async function saveProfile(userId) {
+      if (!isActiveUser(userId)) return;
       const displayName = document.getElementById('editNameInput').value.trim();
       const bio = document.getElementById('editBioInput').value;
       if (!displayName) return;
@@ -1232,7 +1379,6 @@
         }
       }
 
-      const me = getCurrentUser();
       const userMap = Object.fromEntries(users.map(u => [u.ID, u]));
       const rootPosts = posts.filter(p => !p.parentId);
       const repliesByParent = {};
@@ -1244,7 +1390,7 @@
       let filtered = rootPosts;
 
       if (currentPage === 'home' && homeFeedMode === 'following') {
-        filtered = filtered.filter(p => userMap[p.author_ID]?.isMine || userMap[p.author_ID]?.isFollowing);
+        filtered = filtered.filter(p => isActiveUser(p.author_ID) || userMap[p.author_ID]?.isFollowing);
       } else if (currentPage === 'profile' && selectedProfileId) {
         filtered = filtered.filter(p => p.author_ID === selectedProfileId);
       } else if (currentPage === 'explore' && activeSearchQuery) {
@@ -1278,7 +1424,6 @@
 
       el.innerHTML = filtered.map(p => {
         const u = userMap[p.author_ID] || { displayName: 'ゲスト', handle: '@guest', isFollowing: false };
-        const owned = isOwnedByMe(u.ID);
         const activeMine = isActiveUser(u.ID);
         const liked = hasCurrentUserLiked(p);
         const replies = (repliesByParent[p.ID] || []).slice().reverse();
@@ -1289,14 +1434,13 @@
             <div class="avatar" onclick="openProfile('${u.ID}')">${getAvatar(u)}</div>
             <div class="post-body">
               <div class="post-header">
-<div class="author-info" onclick="openProfile('${u.ID}')">
+                <div class="author-info" onclick="openProfile('${u.ID}')">
                   <span class="author-name">${escapeHtml(u.displayName)}</span>
                   <span class="author-handle">${escapeHtml(u.handle)}</span>
-                  ${u.isSubAccount ? '<span class="sub-pill">サブ垢</span>' : ''}
                   ${activeMine ? '<span class="me-badge">あなた</span>' : ''}
                   ${p.createdAt ? `<span class="author-handle">・ ${formatPostTime(p.createdAt)}</span>` : ''}
                 </div>
-                ${(u.ID && !owned) ? `
+                ${(u.ID && !activeMine) ? `
                   <button class="follow-btn ${u.isFollowing ? 'following' : ''}" onclick="toggleFollow('${u.ID}')">
                     ${u.isFollowing ? 'フォロー中' : '＋ フォロー'}
                   </button>
@@ -1311,14 +1455,14 @@
                   ${liked ? '🩷' : '🤍'} ${p.likes || 0}
                 </button>
                 <button class="action-btn" onclick="toggleReplyBox('${p.ID}')">💬 返信 ${replies.length}</button>
-                ${owned ? `<button class="action-btn" onclick="deletePost('${p.ID}')">🗑️ 削除</button>` : ''}
+                ${activeMine ? `<button class="action-btn" onclick="deletePost('${p.ID}')">🗑️ 削除</button>` : ''}
               </div>
 
               ${(replies.length > 0 || isReplyOpen) ? `
                 <div class="replies-area">
                   ${replies.map(r => {
                     const ru = userMap[r.author_ID] || { displayName: 'ゲスト', handle: '@guest' };
-                    const isOwnedReply = isOwnedByMe(ru.ID);
+                    const isOwnedReply = isActiveUser(ru.ID);
                     const rLiked = hasCurrentUserLiked(r);
                     return `
                       <div class="reply-item">
@@ -1358,62 +1502,58 @@
     }
 
     function toggleReplyBox(postId) {
+      if (!getCurrentUser()) { openAuthModal('login'); return; }
       openReplyBoxId = openReplyBoxId === postId ? null : postId;
       renderTimeline();
       if (openReplyBoxId) setTimeout(() => document.getElementById('replyInput-' + postId)?.focus(), 50);
     }
 
     async function sendReply(parentId) {
+      const me = getCurrentUser();
+      if (!me) { openAuthModal('login'); return; }
       const input = document.getElementById('replyInput-' + parentId);
       const content = input.value.trim();
-      const author_ID = getCurrentUser()?.ID;
-      if (!content || !author_ID) return;
+      if (!content) return;
       await fetch('/api/Posts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ author_ID, content, likes: 0, likedBy: '', parentId })
+        body: JSON.stringify({ author_ID: me.ID, content, likes: 0, likedBy: '', parentId })
       });
       await loadAll();
     }
 
     async function createPost() {
+      const me = getCurrentUser();
+      if (!me) { openAuthModal('login'); return; }
       const input = document.getElementById('postInput');
-      const author_ID = getCurrentUser()?.ID;
       const content = input.value.trim();
-      if ((!content && !pendingImageDataUrl) || !author_ID) return;
+      if (!content && !pendingImageDataUrl) return;
       await fetch('/api/Posts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ author_ID, content, imageUrl: pendingImageDataUrl || null, likes: 0, likedBy: '' })
+        body: JSON.stringify({ author_ID: me.ID, content, imageUrl: pendingImageDataUrl || null, likes: 0, likedBy: '' })
       });
       input.value = '';
+      localStorage.removeItem('reinyan-draft');
       clearSelectedImage();
       await loadAll();
     }
 
-    // 1人1回トグル式いいね（連打防止ロック付き）
     async function toggleLike(id) {
-      if (likingInFlight.has(id)) return;
       const me = getCurrentUser();
+      if (!me) { openAuthModal('login'); return; }
+      if (likingInFlight.has(id)) return;
       const target = posts.find(p => p.ID === id);
-      if (!me || !target) return;
+      if (!target) return;
 
       likingInFlight.add(id);
       try {
         const likedIds = getLikedUserIds(target);
         const alreadyLiked = likedIds.includes(me.ID);
-        let nextIds;
-        let nextLikes;
-
-        if (alreadyLiked) {
-          nextIds = likedIds.filter(uid => uid !== me.ID);
-          nextLikes = Math.max(0, (target.likes || 1) - 1);
-        } else {
-          nextIds = [...likedIds, me.ID];
-          nextLikes = (target.likes || 0) + 1;
-        }
-
+        const nextIds = alreadyLiked ? likedIds.filter(uid => uid !== me.ID) : [...likedIds, me.ID];
+        const nextLikes = alreadyLiked ? Math.max(0, (target.likes || 1) - 1) : (target.likes || 0) + 1;
         const nextLikedBy = nextIds.join(',');
+
         target.likes = nextLikes;
         target.likedBy = nextLikedBy;
         renderTimeline();
@@ -1435,7 +1575,8 @@
     }
 
     async function toggleFollow(userId) {
-      if (isOwnedByMe(userId)) return;
+      if (!getCurrentUser()) { openAuthModal('login'); return; }
+      if (isActiveUser(userId)) return;
       const u = users.find(x => x.ID === userId);
       if (!u) return;
       const nextFollow = !u.isFollowing;
@@ -1457,11 +1598,9 @@
     }
     function escapeAttr(str) { return String(str).replace(/"/g, '"'); }
 
-// 入力中の下書き自動保存＆復元
     const postInputEl = document.getElementById('postInput');
     postInputEl.value = localStorage.getItem('reinyan-draft') || '';
     postInputEl.addEventListener('input', () => localStorage.setItem('reinyan-draft', postInputEl.value));
-
 
     loadAll();
   </script>
