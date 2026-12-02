@@ -8,7 +8,8 @@ entity Users : cuid {
   handle       : String(30) not null;
   displayName  : String(50);
   bio          : String(500);
-  avatar       : String(10);
+  avatar       : LargeString;
+  bannerImage  : LargeString;
   password     : String(255);
   ownerHandle  : String(30);
   isSubAccount : Boolean default false;
